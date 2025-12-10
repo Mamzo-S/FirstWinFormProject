@@ -102,44 +102,15 @@ namespace WINFORMFIRSTPROJECT
 
         private void btnSupprimer_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.CurrentRow == null ||
-                dataGridView1.CurrentRow.Index < 0 ||
-                liste_personnes.Count == 0)
+            if (dataGridView1.CurrentRow == null)
             {
-                MessageBox.Show("Aucune ligne sélectionnée.",
-                                "Erreur",
+                MessageBox.Show("Veuillez selectionner une personne a supprimer.",
+                                "Suppression",
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Warning);
                 return;
             }
 
-            DialogResult rep = MessageBox.Show(
-                "Voulez-vous vraiment supprimer cette personne ?",
-                "Confirmation",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question
-            );
-
-            if (rep == DialogResult.No)
-                return;
-
-            Personne p = dataGridView1.CurrentRow.DataBoundItem as Personne;
-            if (p == null) return;
-
-            liste_personnes.Remove(p);
-
-            load_table();
-
-            MessageBox.Show("Personne supprimée avec succès.",
-                            "Suppression",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0)
-                return;
         }
     }
 }
